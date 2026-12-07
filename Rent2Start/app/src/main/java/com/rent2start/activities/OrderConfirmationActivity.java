@@ -17,7 +17,9 @@ public class OrderConfirmationActivity extends AppCompatActivity {
         String orderId = getIntent().getStringExtra("order_id");
         double deliveryCharge = getIntent().getDoubleExtra("delivery_charge", 200);
         double platformFee = getIntent().getDoubleExtra("platform_fee", 20);
-        double expressFee = getIntent().getDoubleExtra("express_fee", 0);
+        double expressFeeRaw = getIntent().getDoubleExtra("express_fee", 0);
+        boolean expressDelivery = getIntent().getBooleanExtra("express_delivery", false);
+        final double expressFee = (expressDelivery && expressFeeRaw == 0) ? 50 : expressFeeRaw;
         String deliveryDate = getIntent().getStringExtra("delivery_date");
         TextView tv = findViewById(R.id.orderId);
         tv.setText("Order ID: " + orderId);
@@ -34,6 +36,7 @@ public class OrderConfirmationActivity extends AppCompatActivity {
             i.putExtra("delivery_charge", deliveryCharge);
             i.putExtra("platform_fee", platformFee);
             i.putExtra("express_fee", expressFee);
+            i.putExtra("express_delivery", expressDelivery);
             i.putExtra("delivery_date", deliveryDate);
             startActivity(i);
         });

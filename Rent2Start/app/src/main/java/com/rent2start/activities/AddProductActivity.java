@@ -179,11 +179,11 @@ public class AddProductActivity extends AppCompatActivity {
         p.description = desc;
         p.price_monthly = Double.parseDouble(priceMonthlyStr);
         PricingEngine.PricingTiers tiers = PricingEngine.calculate(p.price_monthly);
-        p.price_daily = tiers.daily;
-        p.price_weekly = tiers.weekly;
-        p.price_quarterly = tiers.quarterly;
-        p.price_half_yearly = tiers.halfYearly;
-        p.price_yearly = tiers.yearly;
+        p.price_daily = (double) tiers.daily;
+        p.price_weekly = (double) tiers.weekly;
+        p.price_quarterly = (double) tiers.quarterly;
+        p.price_half_yearly = (double) tiers.halfYearly;
+        p.price_yearly = (double) tiers.yearly;
         p.deposit_amount = TextUtils.isEmpty(depositStr) ? 0 : Double.parseDouble(depositStr);
         p.available_qty = Integer.parseInt(qtyStr);
         p.total_qty = Integer.parseInt(totalStr);
@@ -265,7 +265,7 @@ public class AddProductActivity extends AppCompatActivity {
         tierYearlyValue.setText(tierText(R.string.tier_yearly, R.string.price_per_year, tiers.yearly));
     }
 
-    private String tierText(int labelRes, int formatRes, Double value) {
+    private String tierText(int labelRes, int formatRes, Integer value) {
         return String.format("%s: %s",
                 getString(labelRes),
                 String.format(getString(formatRes), value));

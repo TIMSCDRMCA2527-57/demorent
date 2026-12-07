@@ -92,6 +92,10 @@ public class RentalsFragment extends Fragment {
         adapter = new RentalsAdapter(new ArrayList<>(), productMap, order -> {
             Intent i = new Intent(getContext(), OrderDetailsActivity.class);
             i.putExtra("order_id", order.id);
+            i.putExtra("delivery_charge", order.deliveryCharge);
+            i.putExtra("platform_fee", order.platformFee);
+            i.putExtra("express_fee", order.expressFee);
+            i.putExtra("express_delivery", order.expressDelivery);
             startActivity(i);
         });
         recycler.setAdapter(adapter);

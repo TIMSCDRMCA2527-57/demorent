@@ -39,7 +39,14 @@ public final class OrderAmountUtils {
         double tax = calculateTax(rentalCharge);
         double delivery = order != null ? order.deliveryCharge : 200;
         double platformFee = order != null ? order.platformFee : 20;
-        double expressFee = order != null ? order.expressFee : 0;
+        double expressFee = 0;
+        if (order != null) {
+            if (order.expressFee > 0) {
+                expressFee = order.expressFee;
+            } else if (order.expressDelivery) {
+                expressFee = 50;
+            }
+        }
         return Math.ceil(rentalCharge + deposit + tax + delivery + platformFee + expressFee);
     }
 

@@ -200,6 +200,7 @@ public class CheckoutActivity extends AppCompatActivity {
                 i.putExtra("idempotency_key", idempotencyKey);
                 i.putExtra("cart_items", cartItemsJson != null ? cartItemsJson.toString() : "[]");
                 i.putExtra("delivery_date", selectedDeliveryDate);
+                i.putExtra("express_delivery", expressDelivery);
                 startActivity(i);
             } catch (Exception e) {
                 submitting = false;
@@ -260,7 +261,9 @@ public class CheckoutActivity extends AppCompatActivity {
                         return;
                     }
 
-                    expressDelivery = selectedCal.getTimeInMillis() == tomorrow.getTimeInMillis();
+                    long diffMillis = selectedCal.getTimeInMillis() - today.getTimeInMillis();
+                    long diffDays = diffMillis / (1000 * 60 * 60 * 24);
+                    expressDelivery = (diffDays == 1);
 
                     String dateStr = String.format(Locale.US, "%02d/%02d/%04d",
                             selectedDay, selectedMonth + 1, selectedYear);

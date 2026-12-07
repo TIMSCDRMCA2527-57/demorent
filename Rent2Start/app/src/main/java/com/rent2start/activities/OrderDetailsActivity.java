@@ -70,6 +70,14 @@ public class OrderDetailsActivity extends AppCompatActivity {
         deliveryCharge = getIntent().getDoubleExtra("delivery_charge", 200);
         platformFee = getIntent().getDoubleExtra("platform_fee", 20);
         expressFee = getIntent().getDoubleExtra("express_fee", 0);
+        boolean expressDelivery = getIntent().getBooleanExtra("express_delivery", false);
+        android.util.Log.d("OrderDetails", "deliveryCharge=" + deliveryCharge + " platformFee=" + platformFee + " expressFee=" + expressFee + " expressDelivery=" + expressDelivery);
+        if (expressDelivery && expressFee == 0) {
+            expressFee = 50;
+        }
+        android.util.Log.d("OrderDetails", "final expressFee=" + expressFee);
+        // Also check if order from DB has express delivery
+        // (will be populated after loadOrder, but we set default here)
 
         initViews();
         loadOrder();
@@ -248,6 +256,10 @@ public class OrderDetailsActivity extends AppCompatActivity {
     }
 
     private void populateCharges() {
+        // Use order's express delivery if available from DB
+        if (order.expressDelivery && expressFee == 0) {
+            expressFee = 50;
+        }
         order.deliveryCharge = deliveryCharge;
         order.platformFee = platformFee;
         order.expressFee = expressFee;

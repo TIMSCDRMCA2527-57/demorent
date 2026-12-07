@@ -246,11 +246,11 @@
     <string name="tier_quarterly">Quarterly (3 months)</string>
     <string name="tier_half_yearly">Half Yearly (6 months)</string>
     <string name="tier_yearly">Yearly (12 months)</string>
-    <string name="price_per_day">₹%.0f / day</string>
-    <string name="price_per_week">₹%.0f / week</string>
-    <string name="price_per_quarter">₹%.0f / quarter</string>
-    <string name="price_per_half_yearly">₹%.0f / half-year</string>
-    <string name="price_per_year">₹%.0f / year</string>
+    <string name="price_per_day">₹%d / day</string>
+    <string name="price_per_week">₹%d / week</string>
+    <string name="price_per_quarter">₹%d / quarter</string>
+    <string name="price_per_half_yearly">₹%d / half-year</string>
+    <string name="price_per_year">₹%d / year</string>
     <string name="enter_monthly_price">Enter a monthly rental price to calculate tiers</string>
     <string name="quantity">Quantity</string>
     <string name="availability">Availability</string>

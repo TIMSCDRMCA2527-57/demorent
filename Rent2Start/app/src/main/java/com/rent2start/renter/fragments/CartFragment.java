@@ -334,13 +334,13 @@ public class CartFragment extends Fragment {
         double delivery = 200;
         double discount = 0;
         double platformFee = 20;
-        double total = subtotal + totalDeposit + tax + delivery + platformFee - discount;
+        double total = subtotal + totalDeposit + Math.ceil(tax) + delivery + platformFee - discount;
         NumberFormat fmt = NumberFormat.getCurrencyInstance(new Locale("en", "IN"));
         subtotalView.setText(fmt.format(subtotal));
         deliveryView.setText(fmt.format(delivery));
         depositView.setText(fmt.format(totalDeposit));
         discountView.setText("- " + fmt.format(discount));
-        taxView.setText(fmt.format(tax));
+        taxView.setText(fmt.format(Math.ceil(tax)));
         platformFeeView.setText(fmt.format(platformFee));
         totalView.setText(fmt.format(total));
     }

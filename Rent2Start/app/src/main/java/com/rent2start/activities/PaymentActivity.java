@@ -31,6 +31,7 @@ public class PaymentActivity extends AppCompatActivity {
     private String addressId;
     private String contact;
     private String deliveryDate;
+    private boolean expressDelivery = false;
     private JsonObject quote;
     private boolean inFlight = false;
 
@@ -52,6 +53,7 @@ public class PaymentActivity extends AppCompatActivity {
         contact = getIntent().getStringExtra("contact");
         idempotencyKey = getIntent().getStringExtra("idempotency_key");
         deliveryDate = getIntent().getStringExtra("delivery_date");
+        expressDelivery = getIntent().getBooleanExtra("express_delivery", false);
 
         quote = new JsonObject();
         if (quoteStr != null && !quoteStr.isEmpty()) {
@@ -113,6 +115,7 @@ public class PaymentActivity extends AppCompatActivity {
         body.addProperty("p_address_id", addressId);
         body.addProperty("p_payment_method", paymentMethod);
         body.addProperty("p_contact_number", contact);
+        body.addProperty("p_express_delivery", expressDelivery);
 
         SupabaseClient.get().create(RpcApi.class).placeOrder(body).enqueue(new Callback<String>() {
             @Override
@@ -123,20 +126,14 @@ public class PaymentActivity extends AppCompatActivity {
                     String orderId = r.body();
                     double deliveryCharge = 200;
                     double platformFee = 20;
-                    double expressFee = 0;
-                    if (quote.has("express_delivery_fee")) {
-                        try {
-                            expressFee = quote.get("express_delivery_fee").getAsDouble();
-                        } catch (Exception e) {
-                            expressFee = 0;
-                        }
-                    }
+                    double expressFee = expressDelivery ? 50 : 0;
                     Intent i = new Intent(PaymentActivity.this, OrderConfirmationActivity.class);
                     i.putExtra("order_id", orderId);
                     i.putExtra("payment_method", paymentMethod);
                     i.putExtra("address_id", addressId);
                     i.putExtra("contact", contact);
                     i.putExtra("delivery_date", deliveryDate);
+                    i.putExtra("express_delivery", expressDelivery);
                     i.putExtra("delivery_charge", deliveryCharge);
                     i.putExtra("platform_fee", platformFee);
                     i.putExtra("express_fee", expressFee);

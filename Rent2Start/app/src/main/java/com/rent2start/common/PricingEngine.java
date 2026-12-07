@@ -10,14 +10,14 @@ public class PricingEngine {
     public static final double YEARLY_MULTIPLIER = 11.0;
 
     public static class PricingTiers {
-        public Double monthly;
-        public Double daily;
-        public Double weekly;
-        public Double quarterly;
-        public Double halfYearly;
-        public Double yearly;
+        public Integer monthly;
+        public Integer daily;
+        public Integer weekly;
+        public Integer quarterly;
+        public Integer halfYearly;
+        public Integer yearly;
 
-        public         PricingTiers(Double monthly) {
+        public PricingTiers(Integer monthly) {
             this.monthly = monthly;
         }
     }
@@ -28,16 +28,12 @@ public class PricingEngine {
         if (monthly == null) {
             monthly = 0.0;
         }
-        PricingTiers tiers = new PricingTiers(monthly);
-        tiers.daily = round2(monthly / DAILY_DIVISOR);
-        tiers.weekly = round2((monthly / WEEKLY_DIVISOR) * WEEKLY_MULTIPLIER);
-        tiers.quarterly = round2(monthly * QUARTERLY_MULTIPLIER);
-        tiers.halfYearly = round2(monthly * HALF_YEARLY_MULTIPLIER);
-        tiers.yearly = round2(monthly * YEARLY_MULTIPLIER);
+        PricingTiers tiers = new PricingTiers((int) Math.ceil(monthly));
+        tiers.daily = (int) Math.ceil(monthly / DAILY_DIVISOR);
+        tiers.weekly = (int) Math.ceil((monthly / WEEKLY_DIVISOR) * WEEKLY_MULTIPLIER);
+        tiers.quarterly = (int) Math.ceil(monthly * QUARTERLY_MULTIPLIER);
+        tiers.halfYearly = (int) Math.ceil(monthly * HALF_YEARLY_MULTIPLIER);
+        tiers.yearly = (int) Math.ceil(monthly * YEARLY_MULTIPLIER);
         return tiers;
-    }
-
-    private static Double round2(double value) {
-        return Math.round(value * 100.0) / 100.0;
     }
 }
