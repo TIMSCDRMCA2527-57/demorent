@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Top App Bar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/surface"
+        android:elevation="@dimen/elevation_small"
+        app:title="@string/checkout_title"
+        app:titleTextColor="@color/text_primary"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationContentDescription="Back" />
+
+    <!-- Checkout Progress Indicator (compact, immediately below toolbar) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/component_spacing_small"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/step1_circle"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_step_active" />
+
+                <TextView
+                    android:id="@+id/step1_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/checkout_step_delivery"
+                    android:textColor="@color/primary"
+                    android:textSize="@dimen/text_size_sm" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/step1_to_step2_line"
+                android:layout_width="0dp"
+                android:layout_height="2dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_line_active" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/step2_circle"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_step_inactive" />
+
+                <TextView
+                    android:id="@+id/step2_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/checkout_step_payment"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_size_sm" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/step2_to_step3_line"
+                android:layout_width="0dp"
+                android:layout_height="2dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_step_line_inactive" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/step3_circle"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_step_inactive" />
+
+                <TextView
+                    android:id="@+id/step3_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/checkout_step_confirmation"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_size_sm" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingTop="@dimen/component_spacing_small"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="@dimen/component_spacing">
+
+            <!-- Delivery Address Section -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_delivery_address"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing_medium"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/corner_radius_medium"
+                app:cardElevation="@dimen/elevation_small">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/component_padding">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_size_medium"
+                            android:layout_height="@dimen/icon_size_medium"
+                            android:contentDescription="@string/delivery_address"
+                            android:src="@drawable/ic_location"
+                            app:tint="@color/primary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/component_spacing_small"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/delivery_address"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_size_lg" />
+
+                        <TextView
+                            android:id="@+id/address_default_tag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_address_default_badge"
+                            android:paddingStart="@dimen/component_padding_small"
+                            android:paddingTop="@dimen/component_spacing_small"
+                            android:paddingEnd="@dimen/component_padding_small"
+                            android:paddingBottom="@dimen/component_spacing_small"
+                            android:text="@string/default_address"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/text_size_xs"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/address_label_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/component_spacing_small"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_size_md"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/address_full_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_md"
+                        android:lineSpacingMultiplier="1.3" />
+
+                    <TextView
+                        android:id="@+id/address_phone_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/component_spacing_small"
+                        android:drawableStart="@drawable/ic_phone_outline"
+                        android:drawablePadding="@dimen/component_spacing_small"
+                        android:fontFamily="sans-serif"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_md"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/change_address_btn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/component_spacing_medium"
+                        android:drawableStart="@drawable/ic_edit"
+                        android:drawablePadding="@dimen/component_spacing_small"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/change_address"
+                        android:textColor="@color/primary"
+                        android:textSize="@dimen/text_size_sm" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Empty Address State -->
+            <LinearLayout
+                android:id="@+id/empty_address_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing_medium"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/component_padding"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size_large"
+                    android:layout_height="@dimen/icon_size_large"
+                    android:contentDescription="@string/select_delivery_address"
+                    android:src="@drawable/ic_location"
+                    app:tint="@color/text_secondary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/component_spacing_medium"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/select_delivery_address"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_lg" />
+
+                <Button
+                    android:id="@+id/empty_add_address_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/component_spacing_large"
+                    android:background="@drawable/bg_button_primary"
+                    android:paddingStart="@dimen/component_padding_medium"
+                    android:paddingTop="@dimen/component_spacing_small"
+                    android:paddingEnd="@dimen/component_padding_medium"
+                    android:paddingBottom="@dimen/component_spacing_small"
+                    android:text="@string/address_add_new"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_size_md" />
+            </LinearLayout>
+
+            <!-- Delivery Date Section -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/delivery_date_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing_medium"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/corner_radius_medium"
+                app:cardElevation="@dimen/elevation_small">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/component_padding">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_size_medium"
+                            android:layout_height="@dimen/icon_size_medium"
+                            android:contentDescription="@string/delivery_date"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="@color/primary" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/component_spacing_small"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/delivery_date"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_size_lg" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/delivery_date_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/component_spacing_small"
+                        android:drawableStart="@drawable/ic_chevron_right"
+                        android:drawablePadding="@dimen/component_spacing_small"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/select_delivery_date"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_md" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Rental Details Section -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_rental_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing_medium"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/corner_radius_medium"
+                app:cardElevation="@dimen/elevation_small">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/component_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/rental_details"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_size_lg" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/component_spacing_small"
+                        android:background="@color/divider" />
+
+                    <LinearLayout
+                        android:id="@+id/rental_items_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/component_spacing"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        android:id="@+id/rental_empty_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/component_spacing"
+                        android:fontFamily="sans-serif"
+                        android:gravity="center"
+                        android:text="@string/checkout_empty_cart"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_size_md"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Price Breakdown Section -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_price_breakdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing"
+                app:cardBackgroundColor="@color/surface"
+                app:cardCornerRadius="@dimen/corner_radius_medium"
+                app:cardElevation="@dimen/elevation_small">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/component_padding">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/order_summary"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_size_lg" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/component_spacing_small"
+                        android:background="@color/divider" />
+
+                    <LinearLayout
+                        android:id="@+id/price_rows_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/component_spacing"
+                        android:orientation="vertical" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="@dimen/component_spacing"
+                        android:background="@color/divider" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/component_spacing"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/total_payable_label"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_size_lg" />
+
+                        <TextView
+                            android:id="@+id/total_payable_value"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/total_payable_label"
+                            android:textColor="@color/primary"
+                            android:textSize="@dimen/text_size_xl" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Bottom spacing for fixed button -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Continue to Payment Button (fixed at bottom) -->
+    <Button
+        android:id="@+id/continueBtn"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:layout_marginBottom="@dimen/component_spacing_medium"
+        android:background="@drawable/bg_button_primary"
+        android:text="@string/continue_to_payment"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_size_lg" />
+
+</LinearLayout>

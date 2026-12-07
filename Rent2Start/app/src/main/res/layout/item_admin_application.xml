@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/component_spacing_small"
+    app:cardBackgroundColor="@color/surface"
+    app:cardCornerRadius="@dimen/corner_radius_medium"
+    app:cardElevation="@dimen/elevation_small"
+    android:foreground="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/component_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/avatar"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_circle_accent"
+                android:padding="4dp"
+                android:src="@drawable/ic_person"
+                app:tint="@color/white"
+                android:contentDescription="@string/applicant" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/component_padding"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/applicantName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_size_lg"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/applicantSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_size_sm" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/statusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/component_padding_small"
+                android:paddingVertical="4dp"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_xs"
+                android:textStyle="bold"
+                android:background="@drawable/bg_chip_gray" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/actionRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/component_padding"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/rejectBtn"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height_small"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/component_spacing_small"
+                android:text="@string/reject"
+                android:textColor="@color/error"
+                android:background="@drawable/bg_button_outline"
+                android:fontFamily="sans-serif-medium" />
+
+            <Button
+                android:id="@+id/approveBtn"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height_small"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/component_spacing_small"
+                android:text="@string/approve"
+                android:textColor="@color/white"
+                android:background="@drawable/bg_button_primary"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/detailsBtn"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height_small"
+            android:layout_marginTop="@dimen/component_spacing_small"
+            android:text="@string/view_details"
+            android:textColor="@color/primary"
+            android:background="@drawable/bg_button_outline"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

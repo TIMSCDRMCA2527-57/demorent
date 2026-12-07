@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/component_padding_small"
+    app:cardCornerRadius="@dimen/corner_radius_medium"
+    app:cardElevation="@dimen/elevation_medium"
+    app:cardBackgroundColor="@color/surface"
+    app:cardUseCompatPadding="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Product Image -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="@color/light_blue">
+
+            <ImageView
+                android:id="@+id/productImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_category_placeholder"
+                android:contentDescription="@string/product_image" />
+
+            <!-- Status Badge (top-left) -->
+            <TextView
+                android:id="@+id/productStatusBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="@dimen/component_padding_small"
+                android:paddingHorizontal="@dimen/component_padding_medium"
+                android:paddingVertical="@dimen/component_padding_small"
+                android:text="@string/status_active"
+                android:textSize="@dimen/text_size_xs"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:background="@drawable/bg_chip_green"
+                android:visibility="gone"
+                android:fontFamily="sans-serif-medium" />
+
+            <!-- Availability Badge (bottom-left) -->
+            <TextView
+                android:id="@+id/productAvailabilityBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|start"
+                android:layout_margin="@dimen/component_padding_small"
+                android:paddingHorizontal="@dimen/component_padding_medium"
+                android:paddingVertical="@dimen/component_padding_small"
+                android:text="@string/available"
+                android:textSize="@dimen/text_size_xs"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:background="@color/success"
+                android:visibility="gone"
+                android:fontFamily="sans-serif-medium" />
+
+        </FrameLayout>
+
+        <!-- Product Info -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/component_padding">
+
+            <TextView
+                android:id="@+id/productTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/product_title"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/productPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_padding_small"
+                android:text="@string/price_placeholder"
+                android:textSize="@dimen/text_size_lg"
+                android:textColor="@color/primary"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/productStock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_padding_small"
+                android:text="@string/stock_placeholder"
+                android:textSize="@dimen/text_size_sm"
+                android:textColor="@color/text_secondary"
+                android:fontFamily="sans-serif" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="@dimen/component_spacing">
+
+                <ImageView
+                    android:id="@+id/editButton"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="@dimen/component_padding_small"
+                    android:src="@drawable/ic_edit"
+                    android:tint="@color/primary"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/edit"
+                    android:padding="@dimen/component_padding_small" />
+
+                <ImageView
+                    android:id="@+id/toggleButton"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="@dimen/component_padding_small"
+                    android:src="@drawable/ic_toggle_on"
+                    android:tint="@color/primary"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/toggle_status"
+                    android:padding="@dimen/component_padding_small" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/moreOptionsButton"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:src="@drawable/ic_expand_more"
+                    android:tint="@color/text_secondary"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/more_options"
+                    android:padding="@dimen/component_padding_small" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

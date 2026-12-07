@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nestedScrollView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:paddingBottom="56dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/component_spacing_small">
+
+            <!-- Progress Bar -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/component_spacing_large"
+                android:visibility="gone" />
+
+            <!-- A. Top Navigation Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/top_nav_height"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:background="@color/surface"
+                android:elevation="@dimen/elevation_small">
+
+                <!-- Logo & App Name -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_launcher_foreground"
+                        android:tint="@color/primary"
+                        android:layout_marginEnd="@dimen/component_padding_small" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/app_name"
+                        android:textSize="@dimen/text_size_xl"
+                        android:textColor="@color/primary"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium" />
+                </LinearLayout>
+
+                <!-- Location -->
+                <!-- Location feature removed -->
+                <!--
+                <FrameLayout
+                    android:id="@+id/locationContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_marginStart="@dimen/component_spacing"
+                    android:layout_marginEnd="@dimen/component_spacing">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingHorizontal="@dimen/component_padding"
+                        android:paddingVertical="@dimen/component_padding_small"
+                        android:background="@drawable/bg_search_bar">
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_size_medium"
+                            android:layout_height="@dimen/icon_size_medium"
+                            android:src="@drawable/ic_location"
+                            android:layout_marginEnd="@dimen/component_padding_small" />
+
+                        <TextView
+                            android:id="@+id/locationText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/location_default"
+                            android:textSize="@dimen/text_size_md"
+                            android:textColor="@color/text_primary"
+                            android:fontFamily="sans-serif-medium" />
+
+                        <ImageView
+                            android:layout_width="@dimen/icon_size_small"
+                            android:layout_height="@dimen/icon_size_small"
+                            android:layout_marginStart="@dimen/component_padding_small"
+                            android:src="@drawable/ic_filter"
+                            android:tint="@color/text_secondary" />
+                    </LinearLayout>
+                </FrameLayout>
+                -->
+
+                <!-- Notification Icon -->
+                <FrameLayout
+                    android:id="@+id/notificationButton"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="@dimen/component_padding_small"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless">
+
+                    <ImageView
+                        android:layout_width="@dimen/icon_size_large"
+                        android:layout_height="@dimen/icon_size_large"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_notifications"
+                        android:contentDescription="@string/notification_title" />
+
+                    <TextView
+                        android:id="@+id/notificationBadge"
+                        android:layout_width="@dimen/badge_size"
+                        android:layout_height="@dimen/badge_size"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginEnd="2dp"
+                        android:background="@drawable/bg_badge_red"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_size_xs"
+                        android:gravity="center"
+                        android:visibility="gone"
+                        android:fontFamily="sans-serif-medium" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <!-- B. Search Bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/search_bar_height"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:background="@drawable/bg_search_bar"
+                android:layout_margin="@dimen/screen_margin"
+                android:layout_marginBottom="@dimen/component_spacing_small">
+
+                <ImageView
+                    android:layout_width="@dimen/icon_size_medium"
+                    android:layout_height="@dimen/icon_size_medium"
+                    android:src="@drawable/ic_search"
+                    android:layout_marginEnd="@dimen/component_padding_small" />
+
+                <EditText
+                    android:id="@+id/searchInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/search_hint"
+                    android:textSize="@dimen/text_size_md"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:background="@android:color/transparent"
+                    android:inputType="text"
+                    android:imeOptions="actionSearch"
+                    android:fontFamily="sans-serif" />
+
+                <ImageView
+                    android:id="@+id/filterButton"
+                    android:layout_width="@dimen/icon_size_medium"
+                    android:layout_height="@dimen/icon_size_medium"
+                    android:src="@drawable/ic_filter"
+                    android:layout_marginStart="@dimen/component_padding_small"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Filter" />
+            </LinearLayout>
+
+            <!-- C. Promotional Banner -->
+            <include
+                android:id="@+id/promotionalBanner"
+                layout="@layout/item_promotional_banner"
+                android:layout_marginBottom="@dimen/component_spacing_small" />
+
+            <!-- D. Explore Categories -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:paddingVertical="@dimen/component_spacing_small">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/explore_categories"
+                    android:textSize="@dimen/text_size_xl"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/categoriesViewAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/view_all"
+                    android:textSize="@dimen/text_size_md"
+                    android:textColor="@color/secondary"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingHorizontal="@dimen/component_padding_small"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/categoriesRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing_small"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:clipToPadding="false"
+                android:overScrollMode="never" />
+
+            <!-- E. Popular Rentals -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:paddingVertical="@dimen/component_spacing_small">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/popular_rentals"
+                    android:textSize="@dimen/text_size_xl"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/popularViewAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/view_all"
+                    android:textSize="@dimen/text_size_md"
+                    android:textColor="@color/secondary"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingHorizontal="@dimen/component_padding_small"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/popularRentalsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing_small"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:clipToPadding="false" />
+
+            <!-- F. Business Starter Kits -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:paddingVertical="@dimen/component_spacing_small">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/business_starter_kits"
+                    android:textSize="@dimen/text_size_xl"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/starterKitsViewAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/view_all"
+                    android:textSize="@dimen/text_size_md"
+                    android:textColor="@color/secondary"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingHorizontal="@dimen/component_padding_small"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/business_starter_kits_subtitle"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/text_secondary"
+                android:layout_marginStart="@dimen/screen_margin"
+                android:layout_marginBottom="@dimen/component_padding_small"
+                android:fontFamily="sans-serif" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/starterKitsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing_small"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:clipToPadding="false"
+                android:overScrollMode="never" />
+
+            <!-- G. Recently Added Products -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:paddingVertical="@dimen/component_spacing_small">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/recently_added"
+                    android:textSize="@dimen/text_size_xl"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/recentViewAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/view_all"
+                    android:textSize="@dimen/text_size_md"
+                    android:textColor="@color/secondary"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingHorizontal="@dimen/component_padding_small"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recentlyAddedRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/screen_margin"
+                android:clipToPadding="false" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

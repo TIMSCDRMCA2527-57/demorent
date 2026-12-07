@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    tools:context=".auth.RegisterActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/primary"
+        android:fitsSystemWindows="true"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/primary"
+            app:title="@string/register"
+            app:titleTextColor="@color/white"
+            app:navigationIconTint="@color/white" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingTop="?attr/actionBarSize"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_margin_large"
+            android:clipToPadding="false"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/component_spacing_large"
+                android:text="@string/create_account"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:fontFamily="sans-serif"
+                android:gravity="center" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/fullNameInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/full_name"
+                app:boxBackgroundColor="@color/input_background"
+                app:boxStrokeColor="@color/input_border"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusTopEnd="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomEnd="@dimen/corner_radius_small"
+                app:hintTextColor="@color/gray_medium"
+                app:hintAnimationEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@android:color/transparent"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:paddingHorizontal="@dimen/component_padding"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:fontFamily="sans-serif" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/emailInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing"
+                android:hint="@string/email"
+                app:boxBackgroundColor="@color/input_background"
+                app:boxStrokeColor="@color/input_border"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusTopEnd="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomEnd="@dimen/corner_radius_small"
+                app:hintTextColor="@color/gray_medium"
+                app:hintAnimationEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@android:color/transparent"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:paddingHorizontal="@dimen/component_padding"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:fontFamily="sans-serif" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/mobileInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing"
+                android:hint="@string/mobile"
+                app:boxBackgroundColor="@color/input_background"
+                app:boxStrokeColor="@color/input_border"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusTopEnd="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomEnd="@dimen/corner_radius_small"
+                app:hintTextColor="@color/gray_medium"
+                app:hintAnimationEnabled="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@android:color/transparent"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:paddingHorizontal="@dimen/component_padding"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:fontFamily="sans-serif" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/passwordInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing"
+                android:hint="@string/password"
+                app:boxBackgroundColor="@color/input_background"
+                app:boxStrokeColor="@color/input_border"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusTopEnd="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomEnd="@dimen/corner_radius_small"
+                app:hintTextColor="@color/gray_medium"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/gray_medium">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/passwordEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@android:color/transparent"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="@dimen/component_padding"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:fontFamily="sans-serif" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/confirmPasswordInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing"
+                android:hint="@string/confirm_password"
+                app:boxBackgroundColor="@color/input_background"
+                app:boxStrokeColor="@color/input_border"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="2dp"
+                app:boxCornerRadiusTopStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusTopEnd="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomStart="@dimen/corner_radius_small"
+                app:boxCornerRadiusBottomEnd="@dimen/corner_radius_small"
+                app:hintTextColor="@color/gray_medium"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/gray_medium">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/confirmPasswordEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@android:color/transparent"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    android:inputType="textPassword"
+                    android:paddingHorizontal="@dimen/component_padding"
+                    android:paddingVertical="@dimen/component_padding_small"
+                    android:fontFamily="sans-serif" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <include layout="@layout/view_primary_button"
+                android:id="@+id/registerButton"
+                android:layout_marginTop="@dimen/component_spacing_large"
+                android:text="@string/register" />
+
+            <TextView
+                android:id="@+id/loginLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing"
+                android:text="@string/already_have_account"
+                android:textSize="14sp"
+                android:textColor="@color/primary"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

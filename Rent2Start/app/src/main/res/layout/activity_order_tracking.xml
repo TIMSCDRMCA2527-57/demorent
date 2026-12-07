@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:id="@+id/step1" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Order Confirmed" />
+        <TextView android:id="@+id/step2" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pickup Task Created" />
+        <TextView android:id="@+id/step3" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Agent Assigned" />
+        <TextView android:id="@+id/step4" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Product Picked Up" />
+        <TextView android:id="@+id/step5" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="In Transit" />
+        <TextView android:id="@+id/step6" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Out for Delivery" />
+        <TextView android:id="@+id/step7" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Delivered" />
+        <TextView android:id="@+id/step8" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rental Active" />
+    </LinearLayout>
+</ScrollView>

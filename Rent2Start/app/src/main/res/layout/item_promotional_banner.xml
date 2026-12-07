@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/banner_height"
+    android:layout_margin="@dimen/screen_margin"
+    app:cardCornerRadius="@dimen/corner_radius_large"
+    app:cardElevation="@dimen/elevation_medium"
+    app:cardBackgroundColor="@color/primary">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Background Image -->
+        <ImageView
+            android:id="@+id/bannerImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/banner_image_description"
+            android:visibility="gone" />
+
+        <!-- Background decorative elements -->
+        <View
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="-40dp"
+            android:layout_marginEnd="-40dp"
+            android:background="@drawable/bg_circle_accent" />
+
+        <View
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginBottom="-30dp"
+            android:layout_marginStart="-30dp"
+            android:background="@drawable/bg_circle_accent" />
+
+        <!-- Banner Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:padding="@dimen/screen_margin_large"
+            android:layout_marginTop="20dp">
+
+            <TextView
+                android:id="@+id/bannerHeadline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/banner_headline"
+                android:textSize="@dimen/text_size_xxl"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:maxLines="3"
+                android:lineSpacingExtra="4dp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/bannerSubheadline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_padding_small"
+                android:text="@string/banner_subheadline"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/white"
+                android:alpha="0.9"
+                android:maxLines="2"
+                android:fontFamily="sans-serif" />
+
+            <Button
+                android:id="@+id/bannerCtaButton"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/component_spacing"
+                android:text="@string/banner_cta"
+                android:textSize="@dimen/text_size_md"
+                android:textColor="@color/primary"
+                android:background="@color/white"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+    </FrameLayout>
+</androidx.cardview.widget.CardView>

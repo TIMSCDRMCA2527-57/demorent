@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Page Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/status_bar_height"
+        android:paddingBottom="@dimen/component_spacing_medium">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_margin"
+            android:layout_marginEnd="@dimen/screen_margin">
+
+            <ImageView
+                android:id="@+id/header_icon"
+                android:layout_width="@dimen/icon_size_large"
+                android:layout_height="@dimen/icon_size_large"
+                android:layout_marginEnd="@dimen/component_spacing_small"
+                android:contentDescription="@string/saved_addresses_title"
+                android:src="@drawable/ic_location"
+                app:tint="@color/primary"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/header_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/component_spacing_small"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="@string/saved_addresses_title"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_size_xxl"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@id/header_icon"
+                app:layout_constraintEnd_toStartOf="@id/header_count" />
+
+            <TextView
+                android:id="@+id/header_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/component_spacing_small"
+                android:background="@drawable/bg_address_default_badge"
+                android:paddingStart="@dimen/component_padding_small"
+                android:paddingTop="@dimen/component_spacing_small"
+                android:paddingEnd="@dimen/component_padding_small"
+                android:paddingBottom="@dimen/component_spacing_small"
+                android:text="@string/addresses_count"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_sm"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/header_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing_small"
+                android:fontFamily="sans-serif"
+                android:text="@string/saved_addresses_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_md"
+                app:layout_constraintTop_toBottomOf="@id/header_title"
+                app:layout_constraintStart_toStartOf="@id/header_title" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+
+    <!-- Address List / Empty State -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/screen_margin"
+            android:paddingTop="@dimen/component_spacing_small"
+            android:paddingEnd="@dimen/screen_margin"
+            android:paddingBottom="@dimen/button_height"
+            android:overScrollMode="never" />
+
+        <LinearLayout
+            android:id="@+id/empty_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_large"
+                android:layout_height="@dimen/icon_size_large"
+                android:contentDescription="@string/address_no_saved_title"
+                android:src="@drawable/ic_empty_state"
+                app:tint="@color/text_secondary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing_medium"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/address_no_saved_title"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_size_xl" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing_small"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:lineSpacingMultiplier="1.4"
+                android:text="@string/address_no_saved_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_md" />
+
+            <Button
+                android:id="@+id/empty_add_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing_large"
+                android:background="@drawable/bg_button_primary"
+                android:paddingStart="@dimen/component_padding_medium"
+                android:paddingTop="@dimen/component_spacing_small"
+                android:paddingEnd="@dimen/component_padding_medium"
+                android:paddingBottom="@dimen/component_spacing_small"
+                android:text="@string/address_add_first"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_md" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/error_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="@dimen/icon_size_large"
+                android:layout_height="@dimen/icon_size_large"
+                android:contentDescription="@string/error_loading"
+                android:src="@drawable/ic_error_state"
+                app:tint="@color/error" />
+
+            <TextView
+                android:id="@+id/error_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing_medium"
+                android:fontFamily="sans-serif"
+                android:gravity="center"
+                android:text="@string/address_load_error"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_size_md" />
+
+            <Button
+                android:id="@+id/error_retry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/component_spacing_large"
+                android:background="@drawable/bg_button_primary"
+                android:paddingStart="@dimen/component_padding_medium"
+                android:paddingTop="@dimen/component_spacing_small"
+                android:paddingEnd="@dimen/component_padding_medium"
+                android:paddingBottom="@dimen/component_spacing_small"
+                android:text="@string/address_retry"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_md" />
+
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center" />
+
+    </FrameLayout>
+
+    <!-- Add New Address Button (fixed at bottom) -->
+    <Button
+        android:id="@+id/addBtn"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginStart="@dimen/screen_margin"
+        android:layout_marginTop="@dimen/component_spacing_small"
+        android:layout_marginEnd="@dimen/screen_margin"
+        android:layout_marginBottom="@dimen/component_spacing_medium"
+        android:background="@drawable/bg_button_primary"
+        android:drawableStart="@drawable/ic_add_box"
+        android:drawableTint="@color/white"
+        android:text="@string/address_add_new"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_size_lg" />
+
+</LinearLayout>
